@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECHODROP — Every track. Every frame. Yours to keep.</title>
+  <meta name="description" content="ECHODROP lets you search any song, artist, or video and pull it straight to your device as a video or MP3 — clean, fast, futuristic.">
+  <meta name="theme-color" content="#04060d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l9 10-9 10-9-10z' fill='none' stroke='%2335e7ff' stroke-width='1.8'/%3E%3Ccircle cx='12' cy='12' r='2.6' fill='%23ff5ce1'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="i-logo" viewBox="0 0 24 24">
+      <path d="M12 2l9 10-9 10-9-10z"/>
+      <path d="M12 7.4v9.2M8.7 9.7l6.6 4.6M15.3 9.7l-6.6 4.6"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="6.5"/>
+      <path d="M16 16l4.5 4.5"/>
+    </symbol>
+    <symbol id="i-film" viewBox="0 0 24 24">
+      <rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/>
+      <path d="M7.5 4.5v15M16.5 4.5v15M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4"/>
+    </symbol>
+    <symbol id="i-note" viewBox="0 0 24 24">
+      <path d="M9 18.5V6.2l9-1.7v12.3"/>
+      <circle cx="6.5" cy="18.5" r="2.5"/>
+      <circle cx="15.5" cy="16.8" r="2.5"/>
+    </symbol>
+    <symbol id="i-down" viewBox="0 0 24 24">
+      <path d="M12 4v11.5"/>
+      <path d="M7.2 11.5l4.8 4.8 4.8-4.8"/>
+      <path d="M4 20h16"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5 12.5l4.5 4.5L19 7.5"/>
+    </symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24">
+      <path d="M12 3l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6-5-2.8-5 2.8 1.2-5.6L4 8.8l5.6-.6z"/>
+    </symbol>
+  </svg>
+
+  <div class="scene" id="scene" aria-hidden="true"></div>
+  <div class="scene-overlay" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="ECHODROP home">
+      <svg class="brand__mark" aria-hidden="true"><use href="#i-logo"/></svg>
+      <span class="brand__name">ECHODROP</span>
+    </a>
+    <div class="site-header__right">
+      <div class="sys-chip" role="status">
+        <span class="sys-chip__dot" id="sys-dot"></span>
+        <span class="sys-chip__label" id="sys-label">BOOTING</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="hero">
+    <div class="hero-glow hero-glow--a" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow--b" aria-hidden="true"></div>
+
+    <h1 class="hero-title" aria-label="Every track. Every frame. Yours to keep.">
+      <span class="title-line" aria-hidden="true"><span class="line-mask"><span class="ink">Every track.</span></span></span>
+      <span class="title-line" aria-hidden="true"><span class="line-mask"><span class="ink">Every frame.</span></span></span>
+      <span class="title-line" aria-hidden="true"><span class="line-mask"><span class="ink ink--accent">Yours to keep.</span></span></span>
+    </h1>
+
+    <p class="hero-sub">
+      Type a song, an artist, or any video name — ECHODROP pulls the source and
+      hands it to your device as a crisp video or a clean MP3.
+    </p>
+
+    <form class="search-panel" id="search-form" role="search">
+      <label class="visually-hidden" for="query">Search for a song, artist, or video</label>
+      <div class="search-box">
+        <svg class="search-box__icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="query" name="query" type="text" placeholder="Search a song, artist, or video…" autocomplete="off" spellcheck="false" maxlength="200">
+        <button id="search-submit" class="btn btn--primary magnetic" type="submit">
+          <span class="btn-label">Transmit</span>
+        </button>
+      </div>
+      <p class="search-hint" id="search-hint">Try “Daft Punk”, “Aurora”, “lofi beats” — or paste a video link</p>
+    </form>
+
+    <section class="results" id="results" aria-label="Search results">
+      <div class="results-head">
+        <span class="mono results-head__count" id="result-count"></span>
+      </div>
+      <div class="results-grid" id="results-grid"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <svg class="empty-state__icon" aria-hidden="true"><use href="#i-radio"/></svg>
+        <p class="empty-state__title">No signals found</p>
+        <p class="empty-state__sub mono">Adjust the query or feed the station a direct link.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="console-readout mono" aria-hidden="true">UPLINK&nbsp;·&nbsp;STABLE&nbsp;·&nbsp;NODE&nbsp;LOCALHOST</div>
+
+  <aside class="drawer" id="drawer" aria-hidden="true" inert aria-label="Download progress">
+    <div class="drawer__head">
+      <div class="drawer__titles">
+        <span class="mono drawer__kicker">ACTIVE LINK</span>
+        <h2 class="drawer__title" id="job-title">Awaiting transmission…</h2>
+      </div>
+      <button class="icon-btn" id="drawer-close" aria-label="Close progress panel">
+        <svg aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer__media">
+      <div class="thumb-wrap">
+        <img id="job-thumb" alt="" width="72" height="72">
+        <span class="mono thumb-badge" id="job-kind">VIDEO</span>
+      </div>
+      <div class="drawer__meta mono" id="job-meta"></div>
+    </div>
+
+    <div class="progress">
+      <div class="progress__track">
+        <div class="progress__fill" id="progress-fill"></div>
+      </div>
+      <div class="progress__row">
+        <span class="mono progress__pct" id="job-pct">0%</span>
+        <span class="mono progress__stat" id="job-speed"></span>
+        <span class="mono progress__stat progress__stat--eta" id="job-eta"></span>
+      </div>
+      <p class="job-error mono" id="job-error" hidden></p>
+    </div>
+
+    <div class="drawer__actions">
+      <button class="btn btn--ghost" id="job-cancel">Cancel</button>
+      <a class="btn btn--primary btn--save" id="job-save" href="#" hidden>
+        <svg aria-hidden="true"><use href="#i-down"/></svg>
+        <span>Save to device</span>
+      </a>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__brand" aria-label="ECHODROP">
+        <span>E</span><span>C</span><span>H</span><span>O</span><span>D</span><span>R</span><span>O</span><span>P</span>
+      </div>
+      <div class="preloader__bar"><div class="preloader__fill" id="preloader-fill"></div></div>
+    </div>
+  </div>
+
+  <script src="/vendor/anime.min.js"></script>
+  <script type="importmap">{ "imports": { "three": "/vendor/three.module.min.js" } }</script>
+  <script type="module" src="/js/scene.js"></script>
+  <script type="module" src="/js/api.js"></script>
+  <script type="module" src="/js/animations.js"></script>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
